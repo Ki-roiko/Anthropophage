@@ -5,11 +5,15 @@ class_name WorldItem
 @export var item_name: String
 @export var item_id: String
 @export var item_properties: Dictionary
+@export var item_database: InventoryDatabase
 
 @export_file("*.glb") var item_mesh: String
 
 
 func _ready() -> void:
+    if item_mesh.is_empty():
+        item_mesh = _get_dropped_mesh()
+
     if item_mesh.is_empty():
         return
 
@@ -27,6 +31,24 @@ func _ready() -> void:
         visual.owner = get_tree().edited_scene_root
 
     _create_collision(visual)
+
+
+func _get_dropped_mesh() -> String:
+    if item_database == null or item_id.is_empty():
+        return ""
+
+    var definition: ItemDefinition = item_database.get_item(item_id)
+
+    if definition == null:
+        push_warning("Не найден предмет '%s' в базе данных." % item_id)
+        return ""
+
+    var mesh_path := str(definition.properties.get("dropped_mesh", ""))
+
+    if mesh_path.is_empty():
+        push_warning("У предмета '%s' не задано свойство dropped_mesh." % item_id)
+
+    return mesh_path
 
 
 func _create_collision(visual: Node) -> void:

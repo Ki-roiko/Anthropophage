@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bfkyb0x1c2f6r"]
 
 [ext_resource type="Script" uid="uid://b376u6dik015h" path="res://scripts/world_item.gd" id="1_wcxom"]
+[ext_resource type="Resource" uid="uid://cbjlq2qaa28fs" path="res://resourses/inventory_database/anthropophage.tres" id="2_database"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0cgy1"]
 
 [node name="WorldItem" type="RigidBody3D" unique_id=1515561717 groups=["world_item"]]
 script = ExtResource("1_wcxom")
+item_database = ExtResource("2_database")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2127514287]
 visible = false

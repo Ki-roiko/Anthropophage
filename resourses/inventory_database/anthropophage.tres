@@ -11,7 +11,7 @@ icon = ExtResource("1_otxok")
 properties = {
 "dropped_item": "res://scenes/items/world/WorldItem.tscn",
 "dropped_mesh": "res://models/items/canned_food_beef.glb",
-"holding_item": "res://scenes/items/held/bandage.tscn"
+"holding_item": ""
 }
 
 [resource]

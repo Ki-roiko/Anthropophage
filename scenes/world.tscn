@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d3jr60li8d5eo" path="res://models/tower/TowerNew.glb" id="3_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://0nknqpxej2uv" path="res://scenes/player.tscn" id="3_k0juu"]
 [ext_resource type="PackedScene" uid="uid://bfkyb0x1c2f6r" path="res://scenes/items/world/WorldItem.tscn" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://dca82qawmo17w" path="res://models/items/canned_food_beef.glb" id="5_71j4m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4mrxx"]
 
@@ -29,6 +30,12 @@ radius = 3.4960938
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_af4pb"]
 height = 17.30957
 radius = 1.6918945
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qfnet"]
+points = PackedVector3Array(-7.3730946e-05, -0.328089, -0.804443, -0.12560849, -0.3031619, -0.804443, 0.12552527, -0.3031619, -0.804443, -7.3730946e-05, -0.328089, 0, -0.23206247, -0.23197833, -0.804443, -0.12560849, -0.3031619, 0, 0.23197922, -0.23197833, -0.804443, 0.12552527, -0.3031619, 0, -0.30324596, -0.12552418, -0.804443, -0.23206247, -0.23197833, 0, 0.30316272, -0.12552418, -0.804443, 0.23197922, -0.23197833, 0, -0.328173, 1.0758638e-05, -0.804443, -0.30324596, -0.12552418, 0, 0.328154, 1.0758638e-05, -0.804443, 0.30316272, -0.12552418, 0, -0.30324596, 0.12560993, -0.804443, -0.328173, 1.0758638e-05, 0, 0.30316272, 0.12560993, -0.804443, 0.328154, 1.0758638e-05, 0, -0.23206247, 0.23206407, -0.804443, -0.30324596, 0.12560993, 0, 0.23197922, 0.23206407, -0.804443, 0.30316272, 0.12560993, 0, -0.12560849, 0.30324763, -0.804443, -0.23206247, 0.23206407, 0, 0.12552527, 0.30324763, -0.804443, 0.23197922, 0.23206407, 0, -7.3730946e-05, 0.32823902, -0.804443, -0.12560849, 0.30324763, 0, 0.12552527, 0.30324763, 0, -7.3730946e-05, 0.32823902, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_71j4m"]
+points = PackedVector3Array(-7.3730946e-05, -0.328089, -0.804443, -0.12560849, -0.3031619, -0.804443, 0.12552527, -0.3031619, -0.804443, -7.3730946e-05, -0.328089, 0, -0.23206247, -0.23197833, -0.804443, -0.12560849, -0.3031619, 0, 0.23197922, -0.23197833, -0.804443, 0.12552527, -0.3031619, 0, -0.30324596, -0.12552418, -0.804443, -0.23206247, -0.23197833, 0, 0.30316272, -0.12552418, -0.804443, 0.23197922, -0.23197833, 0, -0.328173, 1.0758638e-05, -0.804443, -0.30324596, -0.12552418, 0, 0.328154, 1.0758638e-05, -0.804443, 0.30316272, -0.12552418, 0, -0.30324596, 0.12560993, -0.804443, -0.328173, 1.0758638e-05, 0, 0.30316272, 0.12560993, -0.804443, 0.328154, 1.0758638e-05, 0, -0.23206247, 0.23206407, -0.804443, -0.30324596, 0.12560993, 0, 0.23197922, 0.23206407, -0.804443, 0.30316272, 0.12560993, 0, -0.12560849, 0.30324763, -0.804443, -0.23206247, 0.23206407, 0, 0.12552527, 0.30324763, -0.804443, 0.23197922, 0.23206407, 0, -7.3730946e-05, 0.32823902, -0.804443, -0.12560849, 0.30324763, 0, 0.12552527, 0.30324763, 0, -7.3730946e-05, 0.32823902, 0)
 
 [node name="World" type="Node3D" unique_id=800657313]
 
@@ -70,3 +77,16 @@ omni_range = 9.847
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -254.22014, 30.868153, -253.65034)
 item_name = "canned_food"
 item_id = "canned_food"
+item_mesh = "res://models/items/canned_food_beef.glb"
+
+[node name="ItemVisual" parent="WorldItem" unique_id=1945800116 instance=ExtResource("5_71j4m")]
+
+[node name="AutoCollision_0" type="CollisionShape3D" parent="WorldItem" unique_id=694917442]
+transform = Transform3D(0.34735516, 0, 0, 0, 0, -0.34735516, 0, 0.34735516, 0, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_qfnet")
+
+[node name="_Node3D_62491" parent="WorldItem" unique_id=232775484 instance=ExtResource("5_71j4m")]
+
+[node name="@CollisionShape3D@62492" type="CollisionShape3D" parent="WorldItem" unique_id=172009139]
+transform = Transform3D(0.34735516, 0, 0, 0, 0, -0.34735516, 0, 0.34735516, 0, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_71j4m")

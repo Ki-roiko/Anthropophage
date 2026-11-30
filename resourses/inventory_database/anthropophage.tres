@@ -1,6 +1,6 @@
 [gd_resource type="InventoryDatabase" format=3 uid="uid://cbjlq2qaa28fs"]
 
-[ext_resource type="Texture2D" uid="uid://c7ut2s5k82y1e" path="res://296127.png" id="1_otxok"]
+[ext_resource type="Texture2D" uid="uid://k8fcero0oka1" path="res://icon_color_outline.png" id="1_otxok"]
 
 [sub_resource type="ItemDefinition" id="ItemDefinition_v1745"]
 id = "canned_food"

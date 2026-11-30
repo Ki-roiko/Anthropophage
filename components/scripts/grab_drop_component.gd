@@ -2,11 +2,11 @@ class_name GrabDropComponent
 extends Node3D
 
 @export_group("Перетаскивание предметов")
-@export_range(25.0, 500.0, 5.0) var drag_stiffness: float = 160.0
+@export_range(100.0, 1000.0, 25.0) var drag_stiffness: float = 500.0
 @export_range(0.5, 1.5, 0.05) var damping_ratio: float = 1.0
-@export_range(1.0, 20.0, 0.5) var target_smoothing: float = 7.0
+@export_range(5.0, 30.0, 1.0) var target_smoothing: float = 14.0
 @export_range(1.0, 100.0, 1.0) var max_lift_mass_kg: float = 25.0
-@export_range(5.0, 30.0, 1.0) var max_drag_acceleration: float = 14.0
+@export_range(10.0, 100.0, 5.0) var max_drag_acceleration: float = 40.0
 
 @onready var ray: RayCast3D = $RayCast3D
 @onready var inventory_component: InventoryComponent = get_parent().get_node("InventoryComponent") as InventoryComponent

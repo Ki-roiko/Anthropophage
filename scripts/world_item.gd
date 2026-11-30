@@ -9,6 +9,11 @@ class_name WorldItem
 
 @export_file("*.glb") var item_mesh: String
 
+# Состояние физики сохраняется, пока предмет находится вне зоны коллизий Terrain3D.
+var frozen_by_distance: bool = false
+var _saved_linear_velocity: Vector3 = Vector3.ZERO
+var _saved_angular_velocity: Vector3 = Vector3.ZERO
+
 
 func _ready() -> void:
     var visual: Node = get_node_or_null("ItemVisual")
@@ -38,13 +43,6 @@ func _ready() -> void:
     _create_collision(visual)
 
 
-# Сохраняет физическое состояние, пока предмет находится вне зоны коллизий Terrain3D.
-var frozen_by_distance: bool = false
-var _saved_linear_velocity: Vector3 = Vector3.ZERO
-var _saved_angular_velocity: Vector3 = Vector3.ZERO
-var _saved_sleeping: bool = false
-
-
 func set_distance_frozen(value: bool) -> void:
     if frozen_by_distance == value:
         return
@@ -52,14 +50,13 @@ func set_distance_frozen(value: bool) -> void:
     if value:
         _saved_linear_velocity = linear_velocity
         _saved_angular_velocity = angular_velocity
-        _saved_sleeping = sleeping
         frozen_by_distance = true
         freeze = true
     else:
         freeze = false
         linear_velocity = _saved_linear_velocity
         angular_velocity = _saved_angular_velocity
-        sleeping = _saved_sleeping
+        sleeping = false
         frozen_by_distance = false
 
 

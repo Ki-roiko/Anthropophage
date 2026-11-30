@@ -1,32 +1,18 @@
 [gd_resource type="InventoryDatabase" format=3 uid="uid://cbjlq2qaa28fs"]
 
 [ext_resource type="Texture2D" uid="uid://c7ut2s5k82y1e" path="res://296127.png" id="1_otxok"]
-[ext_resource type="Texture2D" uid="uid://b535u6efdrcbc" path="res://textures/grass/grass.png" id="2_6olr3"]
 
 [sub_resource type="ItemDefinition" id="ItemDefinition_v1745"]
 id = "bandage"
 can_stack = false
 max_stack = 1
-name = "Бинт"
+name = "консерва"
 icon = ExtResource("1_otxok")
-size = Vector2i(1, 2)
 properties = {
 "dropped_item": "res://scenes/items/world/WorldItem.tscn",
-"dropped_mesh": "res://models/nature/rock/other/rock12.glb",
+"dropped_mesh": "res://models/items/canned_food_beef.glb",
 "holding_item": "res://scenes/items/held/bandage.tscn"
 }
 
-[sub_resource type="ItemDefinition" id="ItemDefinition_gudsu"]
-id = "flashlight"
-max_stack = 1
-name = "Фонарик"
-icon = ExtResource("2_6olr3")
-size = Vector2i(2, 1)
-properties = {
-"dropped_item": "res://scenes/items/world/WorldItem.tscn",
-"dropped_mesh": "res://models/nature/rock/other/rock13.glb",
-"holding_item": "res://scenes/items/held/flashlight.tscn"
-}
-
 [resource]
-items = Array[ItemDefinition]([SubResource("ItemDefinition_v1745"), SubResource("ItemDefinition_gudsu")])
+items = Array[ItemDefinition]([SubResource("ItemDefinition_v1745")])

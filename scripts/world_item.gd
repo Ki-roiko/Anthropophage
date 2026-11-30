@@ -16,6 +16,9 @@ var _saved_angular_velocity: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
+    # Small items can tunnel through terrain after long falls.
+    continuous_cd = true
+
     var visual: Node = get_node_or_null("ItemVisual")
 
     if visual == null:
@@ -51,8 +54,10 @@ func set_distance_frozen(value: bool) -> void:
         _saved_linear_velocity = linear_velocity
         _saved_angular_velocity = angular_velocity
         frozen_by_distance = true
+        continuous_cd = false
         freeze = true
     else:
+        continuous_cd = true
         freeze = false
         linear_velocity = _saved_linear_velocity
         angular_velocity = _saved_angular_velocity

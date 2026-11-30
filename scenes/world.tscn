@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://0nknqpxej2uv" path="res://scenes/player.tscn" id="3_k0juu"]
 [ext_resource type="PackedScene" uid="uid://bfkyb0x1c2f6r" path="res://scenes/items/world/WorldItem.tscn" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://dca82qawmo17w" path="res://models/items/canned_food_beef.glb" id="5_71j4m"]
+[ext_resource type="Script" path="res://scripts/world_item_manager.gd" id="6_item_manager"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4mrxx"]
 
@@ -82,3 +83,6 @@ item_mesh = "res://models/items/canned_food_beef.glb"
 transform = Transform3D(0.34735516, 0, 0, 0, 0, -0.34735516, 0, 0.34735516, 0, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_qfnet")
 
+
+[node name="WorldItemManager" type="Node" parent="."]
+script = ExtResource("6_item_manager")
